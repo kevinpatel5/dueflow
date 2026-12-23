@@ -1,0 +1,14 @@
+services:
+  mongo:
+    image: mongo:8
+    volumes: [mongo-data:/data/db]
+  app:
+    build: .
+    ports: ["5000:5000"]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/dueflow
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (openssl rand -hex 32)}
+      COOKIE_SECURE: "false" # local http only; remove behind HTTPS
+    depends_on: [mongo]
+volumes:
+  mongo-data:
